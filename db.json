@@ -1,0 +1,72 @@
+{
+  "overview": {
+    "companyName": "Practice Co",
+    "balance": 125430.5,
+    "currency": "USD",
+    "updatedAt": "2026-12-20T10:00:00Z"
+  },
+  "stats": [
+    {
+      "label": "Orders",
+      "value": 320
+    },
+    {
+      "label": "Customers",
+      "value": 87
+    },
+    {
+      "label": "Refunds",
+      "value": 4
+    }
+  ],
+  "news": [
+    {
+      "id": 1,
+      "title": "Market note 1",
+      "summary": "Short practice news item number 1.",
+      "publishedAt": "2026-12-10"
+    },
+    {
+      "id": 2,
+      "title": "Market note 2",
+      "summary": "Short practice news item number 2.",
+      "publishedAt": "2026-12-11"
+    },
+    {
+      "id": 3,
+      "title": "Market note 3",
+      "summary": "Short practice news item number 3.",
+      "publishedAt": "2026-12-12"
+    },
+    {
+      "id": 4,
+      "title": "Market note 4",
+      "summary": "Short practice news item number 4.",
+      "publishedAt": "2026-12-13"
+    },
+    {
+      "id": 5,
+      "title": "Market note 5",
+      "summary": "Short practice news item number 5.",
+      "publishedAt": "2026-12-14"
+    },
+    {
+      "id": 6,
+      "title": "Market note 6",
+      "summary": "Short practice news item number 6.",
+      "publishedAt": "2026-12-15"
+    },
+    {
+      "id": 7,
+      "title": "Market note 7",
+      "summary": "Short practice news item number 7.",
+      "publishedAt": "2026-12-16"
+    },
+    {
+      "id": 8,
+      "title": "Market note 8",
+      "summary": "Short practice news item number 8.",
+      "publishedAt": "2026-12-17"
+    }
+  ]
+}

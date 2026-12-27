@@ -1,0 +1,11 @@
+<h1>News</h1>
+@if (overview) {
+  <p class="muted">Balance: {{ overview.balance | currency: overview.currency }}</p>
+}
+@for (item of news; track item.id) {
+  <article>
+    <h3>{{ item.title }}</h3>
+    <p>{{ item.summary }}</p>
+    <small>{{ item.publishedAt }}</small>
+  </article>
+}

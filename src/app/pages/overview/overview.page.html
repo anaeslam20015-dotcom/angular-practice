@@ -1,0 +1,16 @@
+<h1>Overview</h1>
+@if (overview) {
+  <p>{{ overview.companyName }}: {{ overview.balance | currency: overview.currency }}</p>
+}
+<h2>Stats</h2>
+<ul>
+  @for (s of stats; track s.label) {
+    <li>{{ s.label }}: {{ s.value }}</li>
+  }
+</ul>
+<h2>Alerts</h2>
+<ul>
+  @for (a of alerts; track a.id) {
+    <li>{{ a.message }}</li>
+  }
+</ul>
