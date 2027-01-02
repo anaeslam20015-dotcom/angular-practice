@@ -1,11 +1,27 @@
-<h1>News</h1>
-@if (overview) {
-  <p class="muted">Balance: {{ overview.balance | currency: overview.currency }}</p>
-}
-@for (item of news; track item.id) {
-  <article>
-    <h3>{{ item.title }}</h3>
-    <p>{{ item.summary }}</p>
-    <small>{{ item.publishedAt }}</small>
-  </article>
+@if (api.loading()) {
+  <div class="d-flex justify-content-center mt-5">
+    <div class="spinner-border text-primary" role="status" style="width: 3rem; height: 3rem">
+      <span class="visually-hidden">Loading...</span>
+    </div>
+  </div>
+} @else {
+  <div class="box">
+    <h1>News</h1>
+    @if (api.errors().includes('news')) {
+      <p class="alert alert-danger w-25 p-2">error news</p>
+    } @else if (api.news().length === 0) {
+      <p class="alert alert-warning w-25 p-2">no data to show</p>
+    } @else {
+      @if (api.overview(); as overview) {
+        <p class="text-muted">Balance: {{ overview.balance | currency: overview.currency }}</p>
+      }
+      @for (item of api.news(); track item.id) {
+        <article>
+          <h3>{{ item.title }}</h3>
+          <p>{{ item.summary }}</p>
+          <small>{{ item.publishedAt }}</small>
+        </article>
+      }
+    }
+  </div>
 }

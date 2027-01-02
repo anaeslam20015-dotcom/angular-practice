@@ -1,16 +1,41 @@
-<h1>Overview</h1>
-@if (overview) {
-  <p>{{ overview.companyName }}: {{ overview.balance | currency: overview.currency }}</p>
-}
-<h2>Stats</h2>
-<ul>
-  @for (s of stats; track s.label) {
-    <li>{{ s.label }}: {{ s.value }}</li>
+<div class="container">
+  <div class="d-flex align-items-center">
+    <h1>Overview</h1>
+    @if (api.loading()) {
+      <div class="spinner-border text-primary ms-5" role="status">
+        <span class="visually-hidden">Loading...</span>
+      </div>
+    }
+  </div>
+  @if (api.errors().includes('overview')) {
+    <p class="alert alert-danger w-25 p-2">error Overview</p>
+  } @else {
+    @if (api.overview(); as overview) {
+      <p>{{ overview.companyName }}: {{ overview.balance | currency: overview.currency }}</p>
+    }
   }
-</ul>
-<h2>Alerts</h2>
-<ul>
-  @for (a of alerts; track a.id) {
-    <li>{{ a.message }}</li>
+  <h2>Stats</h2>
+  @if (api.errors().includes('stats')) {
+    <p class="alert alert-danger w-25 p-2">error Stats</p>
+  } @else if (api.stats().length === 0) {
+    <p class="alert alert-warning w-25 p-2">no data to show</p>
+  } @else {
+    <ul>
+      @for (s of api.stats(); track s.label) {
+        <li>{{ s.label }}: {{ s.value }}</li>
+      }
+    </ul>
   }
-</ul>
+  <h2>Alerts</h2>
+  @if (api.errors().includes('alerts')) {
+    <p class="alert alert-danger w-25 p-2">Alerts are not available</p>
+  } @else if (api.alerts().length === 0) {
+    <p class="alert alert-warning w-25 p-2">no data to show</p>
+  } @else {
+    <ul>
+      @for (a of api.alerts(); track a.id) {
+        <li>{{ a.message }}</li>
+      }
+    </ul>
+  }
+</div>
